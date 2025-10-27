@@ -1,0 +1,81 @@
+{
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "optional": "(optional)",
+    "required": "Required"
+  },
+  "nav": {
+    "onboarding": "Onboarding",
+    "restaurants": "Restaurants"
+  },
+  "contactInfo": {
+    "title": "Contact Information",
+    "restaurantName": "Restaurant Name",
+    "phone": "Phone Number",
+    "whatsapp": "WhatsApp Number",
+    "email": "Email Address",
+    "namePlaceholder": "Enter restaurant name",
+    "phonePlaceholder": "+1 (555) 123-4567",
+    "whatsappPlaceholder": "+1 (555) 987-6543",
+    "emailPlaceholder": "contact@restaurant.com"
+  },
+  "profileSetup": {
+    "title": "Profile Setup",
+    "uploadLogo": "Upload Logo or Photo",
+    "uploadDescription": "Add your restaurant's logo or a storefront photo",
+    "selectPhoto": "Select Photo",
+    "changePhoto": "Change Photo",
+    "serviceTypes": "Service Types",
+    "serviceTypesDescription": "Select all that apply",
+    "ecoFeatures": "Eco-Friendly Features",
+    "ecoFeaturesDescription": "Select all environmentally friendly practices you offer",
+    "ecoScore": "Eco Score"
+  },
+  "confirmation": {
+    "title": "Confirmation",
+    "reviewInfo": "Review your information before submitting",
+    "contactDetails": "Contact Details",
+    "profileDetails": "Profile Details",
+    "submitSuccess": "Restaurant onboarded successfully!"
+  },
+  "serviceTypes": {
+    "dineIn": "Dine-In",
+    "delivery": "Delivery",
+    "catering": "Catering"
+  },
+  "ecoFeatures": {
+    "bicycleDelivery": "Bicycle Delivery",
+    "biodegradableStraws": "Biodegradable Straws",
+    "reusableUtensils": "Reusable Utensils",
+    "composableContainers": "Compostable Containers",
+    "noSingleUsePlastics": "No Single-Use Plastics"
+  },
+  "grid": {
+    "title": "Restaurant Directory",
+    "noRestaurants": "No restaurants found",
+    "addFirst": "Add your first restaurant to get started",
+    "sortBy": "Sort By",
+    "filterBy": "Filter By",
+    "clearFilters": "Clear Filters",
+    "minEcoScore": "Minimum Eco Score",
+    "showingResults": "Showing {{count}} restaurant(s)"
+  },
+  "sort": {
+    "ecoScore": "Eco Score",
+    "name": "Name",
+    "createdAt": "Date Added"
+  },
+  "validation": {
+    "nameRequired": "Restaurant name is required",
+    "nameMin": "Name must be at least 2 characters",
+    "phoneRequired": "Phone number is required",
+    "phoneInvalid": "Invalid phone number format",
+    "emailInvalid": "Invalid email format",
+    "serviceTypeRequired": "Select at least one service type"
+  }
+}

@@ -1,0 +1,79 @@
+version: 1
+name: Restaurant Onboarding Tasks
+description: Automation for the Restaurant Onboarding Form + Profile Grid project.
+author: Nitzan Issayas
+
+tasks:
+  - id: setup-project
+    name: Setup Project
+    description: Initialize project dependencies
+    steps:
+      - run: npm install tailwindcss postcss autoprefixer @shadcn/ui lucide-react react-hook-form zod class-variance-authority tailwind-variants clsx
+      - run: npx tailwindcss init -p
+      - run: npx shadcn-ui init
+      - message: "✅ Project initialized."
+
+  - id: create-structure
+    name: Create Folder Structure
+    steps:
+      - create: src/components/form/
+      - create: src/components/grid/
+      - create: src/components/ui/
+      - create: src/pages/
+      - create: src/hooks/
+      - create: src/utils/
+      - create: src/types/
+      - message: "📁 Folder structure created."
+
+  - id: generate-form-steps
+    name: Generate Form Steps
+    dependsOn: [create-structure]
+    steps:
+      - agent: restaurant-agent
+        prompt: create StepBasicInfo component with react-hook-form and zod validation
+      - agent: restaurant-agent
+        prompt: create StepServiceTypes component
+      - agent: restaurant-agent
+        prompt: create StepEcoFeatures component
+      - agent: restaurant-agent
+        prompt: create StepSummary component
+      - message: "🧩 Form steps created."
+
+  - id: generate-grid
+    name: Generate Restaurant Grid
+    dependsOn: [create-structure]
+    steps:
+      - agent: restaurant-agent
+        prompt: create RestaurantCard component using shadcn/ui Card
+      - agent: restaurant-agent
+        prompt: create RestaurantGrid with sorting and filtering
+      - message: "🧮 Grid components generated."
+
+  - id: generate-pages
+    name: Create Page Components
+    dependsOn: [generate-form-steps, generate-grid]
+    steps:
+      - agent: restaurant-agent
+        prompt: create Onboarding page with multi-step form
+      - agent: restaurant-agent
+        prompt: create Restaurants page with filter bar
+      - message: "📄 Pages created successfully."
+
+  - id: review-code
+    name: Review & Refactor
+    dependsOn: [generate-pages]
+    steps:
+      - agent: restaurant-agent
+        prompt: review all form and grid components for performance and readability
+      - agent: restaurant-agent
+        prompt: suggest refactors for prop typing and reusability
+      - message: "✅ Code review completed."
+
+  - id: setup-redux
+    name: Setup Redux
+    description: Install Redux Toolkit and configure store
+    steps:
+      - run: npm install @reduxjs/toolkit react-redux
+      - agent: restaurant-agent
+        prompt: create Redux store, onboarding slice, and connect Provider to App.tsx
+      - message: "✅ Redux store and slice configured."

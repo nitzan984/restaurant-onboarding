@@ -1,0 +1,81 @@
+{
+  "common": {
+    "next": "Siguiente",
+    "back": "Atrás",
+    "submit": "Enviar",
+    "edit": "Editar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "optional": "(opcional)",
+    "required": "Requerido"
+  },
+  "nav": {
+    "onboarding": "Registro",
+    "restaurants": "Restaurantes"
+  },
+  "contactInfo": {
+    "title": "Información de Contacto",
+    "restaurantName": "Nombre del Restaurante",
+    "phone": "Número de Teléfono",
+    "whatsapp": "Número de WhatsApp",
+    "email": "Correo Electrónico",
+    "namePlaceholder": "Ingrese el nombre del restaurante",
+    "phonePlaceholder": "+52 (555) 123-4567",
+    "whatsappPlaceholder": "+52 (555) 987-6543",
+    "emailPlaceholder": "contacto@restaurante.com"
+  },
+  "profileSetup": {
+    "title": "Configuración del Perfil",
+    "uploadLogo": "Subir Logo o Foto",
+    "uploadDescription": "Agregue el logo de su restaurante o una foto del establecimiento",
+    "selectPhoto": "Seleccionar Foto",
+    "changePhoto": "Cambiar Foto",
+    "serviceTypes": "Tipos de Servicio",
+    "serviceTypesDescription": "Seleccione todos los que apliquen",
+    "ecoFeatures": "Características Ecológicas",
+    "ecoFeaturesDescription": "Seleccione todas las prácticas ecológicas que ofrece",
+    "ecoScore": "Puntuación Ecológica"
+  },
+  "confirmation": {
+    "title": "Confirmación",
+    "reviewInfo": "Revise su información antes de enviar",
+    "contactDetails": "Detalles de Contacto",
+    "profileDetails": "Detalles del Perfil",
+    "submitSuccess": "¡Restaurante registrado exitosamente!"
+  },
+  "serviceTypes": {
+    "dineIn": "Comer en el Lugar",
+    "delivery": "Entrega a Domicilio",
+    "catering": "Catering"
+  },
+  "ecoFeatures": {
+    "bicycleDelivery": "Entrega en Bicicleta",
+    "biodegradableStraws": "Popotes Biodegradables",
+    "reusableUtensils": "Utensilios Reutilizables",
+    "composableContainers": "Contenedores Compostables",
+    "noSingleUsePlastics": "Sin Plásticos de Un Solo Uso"
+  },
+  "grid": {
+    "title": "Directorio de Restaurantes",
+    "noRestaurants": "No se encontraron restaurantes",
+    "addFirst": "Agregue su primer restaurante para comenzar",
+    "sortBy": "Ordenar Por",
+    "filterBy": "Filtrar Por",
+    "clearFilters": "Limpiar Filtros",
+    "minEcoScore": "Puntuación Ecológica Mínima",
+    "showingResults": "Mostrando {{count}} restaurante(s)"
+  },
+  "sort": {
+    "ecoScore": "Puntuación Ecológica",
+    "name": "Nombre",
+    "createdAt": "Fecha de Registro"
+  },
+  "validation": {
+    "nameRequired": "El nombre del restaurante es requerido",
+    "nameMin": "El nombre debe tener al menos 2 caracteres",
+    "phoneRequired": "El número de teléfono es requerido",
+    "phoneInvalid": "Formato de teléfono inválido",
+    "emailInvalid": "Formato de correo inválido",
+    "serviceTypeRequired": "Seleccione al menos un tipo de servicio"
+  }
+}
