@@ -2,12 +2,12 @@ import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
-import { Leaf } from 'lucide-react';
+import { Leaf, AlertCircle } from 'lucide-react';
 import { FileUpload } from '../components/form';
 import { Card, CardHeader, CardContent, CardFooter, Badge } from '../components/ui';
 import { Checkbox } from '../components/ui/checkbox';
 import { Button } from '@/components/ui/button';
-import { profileInfoSchema, type ProfileInfoFormData } from '../types/form';
+import { createProfileInfoSchema, type ProfileInfoFormData } from '../types/form';
 import { SERVICE_TYPES, ECO_FEATURES } from '../types/constants';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { setProfileInfo, nextStep, prevStep } from '../features/onboarding/onboardingSlice';
@@ -25,7 +25,8 @@ export const ProfileSetupStep: React.FC = () => {
     watch,
     formState: { errors },
   } = useForm<ProfileInfoFormData>({
-    resolver: zodResolver(profileInfoSchema),
+    resolver: zodResolver(createProfileInfoSchema(t)),
+    mode: 'onChange', // Enable real-time validation
     defaultValues: {
       logo: formData.logo || '',
       serviceTypes: formData.serviceTypes || [],
@@ -46,13 +47,19 @@ export const ProfileSetupStep: React.FC = () => {
   };
 
   return (
-    <Card className="max-w-2xl mx-auto">
-      <CardHeader>
-        <h2 className="text-2xl font-bold text-foreground">
-          {t('profileSetup.title')}
-        </h2>
-        <div className="mt-2 h-2 bg-secondary rounded-full">
-          <div className="h-full w-2/3 bg-primary rounded-full transition-all" />
+    <Card className="max-w-2xl mx-auto shadow-xl border-border/50">
+      <CardHeader className="space-y-4 pb-8">
+        <div className="space-y-2">
+          <div className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full border border-primary/20">
+            {t('common.step', { current: 2, total: 3 })}
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            {t('profileSetup.title')}
+          </h2>
+        </div>
+        <div className="relative h-3 bg-secondary rounded-full overflow-hidden shadow-inner">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent" />
+          <div className="h-full w-2/3 bg-gradient-to-r from-primary to-primary/80 rounded-full transition-all duration-500 shadow-lg" />
         </div>
       </CardHeader>
 
@@ -111,7 +118,10 @@ export const ProfileSetupStep: React.FC = () => {
               ))}
             </div>
             {errors.serviceTypes && (
-              <p className="mt-1 text-sm text-destructive">{errors.serviceTypes.message}</p>
+              <div className="flex items-center gap-1.5 mt-2 text-sm font-medium text-destructive animate-in fade-in slide-in-from-top-1">
+                <AlertCircle size={16} />
+                <span>{errors.serviceTypes.message}</span>
+              </div>
             )}
           </div>
 

@@ -7,11 +7,18 @@
     "cancel": "Cancel",
     "save": "Save",
     "optional": "(optional)",
-    "required": "Required"
+    "required": "Required",
+    "step": "Step {{current}} of {{total}}",
+    "toggleLanguage": "Toggle language",
+    "removeImage": "Remove image",
+    "restaurantLogo": "Restaurant logo",
+    "preview": "Preview"
   },
   "nav": {
     "onboarding": "Onboarding",
-    "restaurants": "Restaurants"
+    "restaurants": "Restaurants",
+    "addNew": "Add New",
+    "appTitle": "Restaurant Onboarding"
   },
   "contactInfo": {
     "title": "Contact Information",
@@ -57,13 +64,17 @@
   },
   "grid": {
     "title": "Restaurant Directory",
+    "subtitle": "Discover sustainable restaurants committed to eco-friendly practices",
     "noRestaurants": "No restaurants found",
     "addFirst": "Add your first restaurant to get started",
     "sortBy": "Sort By",
     "filterBy": "Filter By",
     "clearFilters": "Clear Filters",
     "minEcoScore": "Minimum Eco Score",
-    "showingResults": "Showing {{count}} restaurant(s)"
+    "minEcoScoreHelper": "Filter restaurants with a minimum eco score",
+    "minEcoScorePlaceholder": "0-5",
+    "showingResults": "Showing {{count}} restaurant(s)",
+    "more": "more"
   },
   "sort": {
     "ecoScore": "Eco Score",

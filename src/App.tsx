@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { OnboardingPage, GridPage } from './pages';
 import { LanguageToggle } from './components/ui/LanguageToggle';
 import { type View, navigateTo } from './utils/navigation';
 
 function App() {
+  const { t } = useTranslation();
   const [currentView, setCurrentView] = useState<View>('grid');
 
   useEffect(() => {
@@ -22,32 +24,32 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
+      <header className="bg-card shadow-sm sticky top-0 z-10 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <h1 className="text-xl font-bold text-gray-900">🍽️ Restaurant Onboarding</h1>
+            <h1 className="text-xl font-bold text-foreground">🍽️ {t('nav.appTitle')}</h1>
             <nav className="flex gap-4">
               <button
                 onClick={() => navigate('grid')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   currentView === 'grid'
-                    ? 'bg-blue-100 text-blue-700'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Restaurants
+                {t('nav.restaurants')}
               </button>
               <button
                 onClick={() => navigate('onboarding')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   currentView === 'onboarding'
-                    ? 'bg-blue-100 text-blue-700'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Add New
+                {t('nav.addNew')}
               </button>
             </nav>
           </div>

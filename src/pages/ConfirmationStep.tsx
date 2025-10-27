@@ -31,17 +31,24 @@ export const ConfirmationStep: React.FC = () => {
 
   if (submitted) {
     return (
-      <Card className="max-w-2xl mx-auto text-center">
-        <CardContent className="py-12">
-          <CheckCircle size={64} className="mx-auto text-primary mb-4" />
-          <h2 className="text-2xl font-bold text-foreground mb-2">
-            {t('confirmation.submitSuccess')}
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            {formData.name}
-          </p>
+      <Card className="max-w-2xl mx-auto text-center shadow-xl border-border/50">
+        <CardContent className="py-16 space-y-6">
+          <div className="relative inline-block">
+            <div className="absolute inset-0 bg-primary/20 blur-2xl rounded-full" />
+            <CheckCircle size={80} className="relative mx-auto text-primary drop-shadow-lg" />
+          </div>
+          <div className="space-y-2">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+              {t('confirmation.submitSuccess')}
+            </h2>
+            <p className="text-xl text-muted-foreground font-medium">
+              {formData.name}
+            </p>
+          </div>
           <Button
             onClick={() => navigateTo('grid')}
+            size="lg"
+            className="mt-4 shadow-lg hover:shadow-xl transition-all"
           >
             {t('grid.title')}
           </Button>
@@ -51,14 +58,20 @@ export const ConfirmationStep: React.FC = () => {
   }
 
   return (
-    <Card className="max-w-2xl mx-auto">
-      <CardHeader>
-        <h2 className="text-2xl font-bold text-foreground">
-          {t('confirmation.title')}
-        </h2>
-        <p className="text-muted-foreground mt-1">{t('confirmation.reviewInfo')}</p>
-        <div className="mt-2 h-2 bg-secondary rounded-full">
-          <div className="h-full w-full bg-primary rounded-full transition-all" />
+    <Card className="max-w-2xl mx-auto shadow-xl border-border/50">
+      <CardHeader className="space-y-4 pb-8">
+        <div className="space-y-2">
+          <div className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full border border-primary/20">
+            {t('common.step', { current: 3, total: 3 })}
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            {t('confirmation.title')}
+          </h2>
+          <p className="text-muted-foreground text-lg">{t('confirmation.reviewInfo')}</p>
+        </div>
+        <div className="relative h-3 bg-secondary rounded-full overflow-hidden shadow-inner">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent" />
+          <div className="h-full w-full bg-gradient-to-r from-primary to-primary/80 rounded-full transition-all duration-500 shadow-lg" />
         </div>
       </CardHeader>
 
@@ -131,7 +144,7 @@ export const ConfirmationStep: React.FC = () => {
                 <p className="text-sm text-muted-foreground mb-2">{t('profileSetup.uploadLogo')}</p>
                 <img
                   src={formData.logo}
-                  alt="Restaurant logo"
+                  alt={t('common.restaurantLogo')}
                   className="w-24 h-24 object-cover rounded-lg border-2 border-border"
                 />
               </div>

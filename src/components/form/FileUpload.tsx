@@ -63,14 +63,14 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           <div className="relative inline-block">
             <img
               src={preview}
-              alt="Preview"
+              alt={t('common.preview')}
               className="w-32 h-32 object-cover rounded-lg border-2 border-gray-300"
             />
             <button
               type="button"
               onClick={handleRemove}
               className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors"
-              aria-label="Remove image"
+              aria-label={t('common.removeImage')}
             >
               <X size={16} />
             </button>

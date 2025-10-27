@@ -7,11 +7,18 @@
     "cancel": "Cancelar",
     "save": "Guardar",
     "optional": "(opcional)",
-    "required": "Requerido"
+    "required": "Requerido",
+    "step": "Paso {{current}} de {{total}}",
+    "toggleLanguage": "Cambiar idioma",
+    "removeImage": "Eliminar imagen",
+    "restaurantLogo": "Logo del restaurante",
+    "preview": "Vista previa"
   },
   "nav": {
     "onboarding": "Registro",
-    "restaurants": "Restaurantes"
+    "restaurants": "Restaurantes",
+    "addNew": "Agregar Nuevo",
+    "appTitle": "Registro de Restaurantes"
   },
   "contactInfo": {
     "title": "Información de Contacto",
@@ -57,13 +64,17 @@
   },
   "grid": {
     "title": "Directorio de Restaurantes",
+    "subtitle": "Descubre restaurantes sostenibles comprometidos con prácticas ecológicas",
     "noRestaurants": "No se encontraron restaurantes",
     "addFirst": "Agregue su primer restaurante para comenzar",
     "sortBy": "Ordenar Por",
     "filterBy": "Filtrar Por",
     "clearFilters": "Limpiar Filtros",
     "minEcoScore": "Puntuación Ecológica Mínima",
-    "showingResults": "Mostrando {{count}} restaurante(s)"
+    "minEcoScoreHelper": "Filtrar restaurantes con una puntuación ecológica mínima",
+    "minEcoScorePlaceholder": "0-5",
+    "showingResults": "Mostrando {{count}} restaurante(s)",
+    "more": "más"
   },
   "sort": {
     "ecoScore": "Puntuación Ecológica",

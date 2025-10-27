@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
 import { useAppSelector } from '../hooks';
 import { RestaurantGrid, FilterControls } from '../components/grid';
+import { LanguageToggle } from '../components/ui';
 import { Button } from '@/components/ui/button';
 import { filterRestaurants, sortRestaurants, navigateTo } from '../utils';
 import type { FilterOptions, SortOption } from '../types';
@@ -26,17 +27,32 @@ export const GridPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">{t('grid.title')}</h1>
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/10 to-background relative">
+      {/* Language Toggle */}
+      <LanguageToggle />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        {/* Hero Header */}
+        <div className="mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-6">
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+                {t('grid.title')}
+              </h1>
+              <p className="text-lg text-muted-foreground max-w-2xl">
+                {t('grid.subtitle')}
+              </p>
+            </div>
+            <Button 
+              onClick={handleAddNew} 
+              size="lg"
+              className="flex items-center gap-2 shadow-lg hover:shadow-xl transition-shadow"
+            >
+              <Plus size={20} />
+              {t('nav.onboarding')}
+            </Button>
           </div>
-          <Button onClick={handleAddNew} className="flex items-center gap-2">
-            <Plus size={20} />
-            {t('nav.onboarding')}
-          </Button>
+          <div className="h-1 bg-gradient-to-r from-primary via-primary/50 to-transparent rounded-full" />
         </div>
 
         {/* Filters */}

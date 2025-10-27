@@ -1,2 +1,3 @@
-export { Card, CardHeader, CardContent, CardFooter } from './Card';
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './Card';
 export { Badge } from './Badge';
+export { LanguageToggle } from './LanguageToggle';
