@@ -13,7 +13,7 @@ export const LanguageToggle: React.FC = () => {
   return (
     <button
       onClick={toggleLanguage}
-      className="flex items-center gap-2 px-3 py-2 rounded-md bg-gray-100 hover:bg-gray-200 transition-colors"
+      className="flex items-center gap-2 px-3 py-2 rounded-md bg-card hover:bg-accent transition-colors border border-border shadow-sm"
       aria-label="Toggle language"
     >
       <Languages size={18} />

@@ -6,7 +6,7 @@ export type EcoFeature =
   | 'bicycleDelivery'
   | 'biodegradableStraws'
   | 'reusableUtensils'
-  | 'composableContainers'
+  | 'compostableContainers'
   | 'noSingleUsePlastics';
 
 // Extensible feature score system - can add accessibility, nutrition, etc.

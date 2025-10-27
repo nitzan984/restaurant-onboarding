@@ -1,5 +1,7 @@
 // Form validation schemas and types
 import { z } from 'zod';
+import { SERVICE_TYPES, ECO_FEATURES } from './constants';
+import type { ServiceType, EcoFeature } from './restaurant';
 
 // Phone validation - supports various formats
 export const phoneSchema = z.string()
@@ -17,16 +19,11 @@ export const contactInfoSchema = z.object({
 export type ContactInfoFormData = z.infer<typeof contactInfoSchema>;
 
 // Step 2: Profile Setup validation schema
+// Generic - automatically adapts when SERVICE_TYPES or ECO_FEATURES are updated
 export const profileInfoSchema = z.object({
   logo: z.string().optional(),
-  serviceTypes: z.array(z.enum(['dineIn', 'delivery', 'catering'])).min(1, 'Select at least one service type'),
-  ecoFeatures: z.array(z.enum([
-    'bicycleDelivery',
-    'biodegradableStraws',
-    'reusableUtensils',
-    'composableContainers',
-    'noSingleUsePlastics'
-  ])),
+  serviceTypes: z.array(z.enum(SERVICE_TYPES as [ServiceType, ...ServiceType[]])).min(1, 'Select at least one service type'),
+  ecoFeatures: z.array(z.enum(ECO_FEATURES as [EcoFeature, ...EcoFeature[]])),
 });
 
 export type ProfileInfoFormData = z.infer<typeof profileInfoSchema>;

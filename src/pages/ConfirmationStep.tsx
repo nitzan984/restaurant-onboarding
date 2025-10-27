@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle, Leaf, Phone, Mail, MessageCircle } from 'lucide-react';
-import { Button } from '../components/form';
+import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardContent, CardFooter, Badge } from '../components/ui';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { submitRestaurant, prevStep } from '../features/onboarding/onboardingSlice';
@@ -33,16 +33,15 @@ export const ConfirmationStep: React.FC = () => {
     return (
       <Card className="max-w-2xl mx-auto text-center">
         <CardContent className="py-12">
-          <CheckCircle size={64} className="mx-auto text-green-500 mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <CheckCircle size={64} className="mx-auto text-primary mb-4" />
+          <h2 className="text-2xl font-bold text-foreground mb-2">
             {t('confirmation.submitSuccess')}
           </h2>
-          <p className="text-gray-600 mb-6">
+          <p className="text-muted-foreground mb-6">
             {formData.name}
           </p>
           <Button
             onClick={() => navigateTo('grid')}
-            variant="primary"
           >
             {t('grid.title')}
           </Button>
@@ -54,12 +53,12 @@ export const ConfirmationStep: React.FC = () => {
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
-        <h2 className="text-2xl font-bold text-gray-900">
+        <h2 className="text-2xl font-bold text-foreground">
           {t('confirmation.title')}
         </h2>
-        <p className="text-gray-600 mt-1">{t('confirmation.reviewInfo')}</p>
-        <div className="mt-2 h-2 bg-gray-200 rounded-full">
-          <div className="h-full w-full bg-blue-600 rounded-full transition-all" />
+        <p className="text-muted-foreground mt-1">{t('confirmation.reviewInfo')}</p>
+        <div className="mt-2 h-2 bg-secondary rounded-full">
+          <div className="h-full w-full bg-primary rounded-full transition-all" />
         </div>
       </CardHeader>
 
@@ -67,7 +66,7 @@ export const ConfirmationStep: React.FC = () => {
         {/* Contact Details */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-lg font-semibold text-gray-900">
+            <h3 className="text-lg font-semibold text-foreground">
               {t('confirmation.contactDetails')}
             </h3>
             <Button
@@ -78,33 +77,33 @@ export const ConfirmationStep: React.FC = () => {
               {t('common.edit')}
             </Button>
           </div>
-          <div className="bg-gray-50 rounded-lg p-4 space-y-3">
+          <div className="bg-secondary/50 rounded-lg p-4 space-y-3">
             <div>
-              <p className="text-sm text-gray-500">{t('contactInfo.restaurantName')}</p>
-              <p className="font-medium text-gray-900">{formData.name}</p>
+              <p className="text-sm text-muted-foreground">{t('contactInfo.restaurantName')}</p>
+              <p className="font-medium text-foreground">{formData.name}</p>
             </div>
             <div className="flex items-center gap-2">
-              <Phone size={16} className="text-gray-400" />
+              <Phone size={16} className="text-muted-foreground" />
               <div>
-                <p className="text-sm text-gray-500">{t('contactInfo.phone')}</p>
-                <p className="font-medium text-gray-900">{formData.phone}</p>
+                <p className="text-sm text-muted-foreground">{t('contactInfo.phone')}</p>
+                <p className="font-medium text-foreground">{formData.phone}</p>
               </div>
             </div>
             {formData.whatsapp && (
               <div className="flex items-center gap-2">
-                <MessageCircle size={16} className="text-gray-400" />
+                <MessageCircle size={16} className="text-muted-foreground" />
                 <div>
-                  <p className="text-sm text-gray-500">{t('contactInfo.whatsapp')}</p>
-                  <p className="font-medium text-gray-900">{formData.whatsapp}</p>
+                  <p className="text-sm text-muted-foreground">{t('contactInfo.whatsapp')}</p>
+                  <p className="font-medium text-foreground">{formData.whatsapp}</p>
                 </div>
               </div>
             )}
             {formData.email && (
               <div className="flex items-center gap-2">
-                <Mail size={16} className="text-gray-400" />
+                <Mail size={16} className="text-muted-foreground" />
                 <div>
-                  <p className="text-sm text-gray-500">{t('contactInfo.email')}</p>
-                  <p className="font-medium text-gray-900">{formData.email}</p>
+                  <p className="text-sm text-muted-foreground">{t('contactInfo.email')}</p>
+                  <p className="font-medium text-foreground">{formData.email}</p>
                 </div>
               </div>
             )}
@@ -114,7 +113,7 @@ export const ConfirmationStep: React.FC = () => {
         {/* Profile Details */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-lg font-semibold text-gray-900">
+            <h3 className="text-lg font-semibold text-foreground">
               {t('confirmation.profileDetails')}
             </h3>
             <Button
@@ -125,22 +124,22 @@ export const ConfirmationStep: React.FC = () => {
               {t('common.edit')}
             </Button>
           </div>
-          <div className="bg-gray-50 rounded-lg p-4 space-y-4">
+          <div className="bg-secondary/50 rounded-lg p-4 space-y-4">
             {/* Logo */}
             {formData.logo && (
               <div>
-                <p className="text-sm text-gray-500 mb-2">{t('profileSetup.uploadLogo')}</p>
+                <p className="text-sm text-muted-foreground mb-2">{t('profileSetup.uploadLogo')}</p>
                 <img
                   src={formData.logo}
                   alt="Restaurant logo"
-                  className="w-24 h-24 object-cover rounded-lg border-2 border-gray-300"
+                  className="w-24 h-24 object-cover rounded-lg border-2 border-border"
                 />
               </div>
             )}
 
             {/* Service Types */}
             <div>
-              <p className="text-sm text-gray-500 mb-2">{t('profileSetup.serviceTypes')}</p>
+              <p className="text-sm text-muted-foreground mb-2">{t('profileSetup.serviceTypes')}</p>
               <div className="flex flex-wrap gap-2">
                 {formData.serviceTypes?.map((type) => (
                   <Badge key={type} variant="info">
@@ -153,7 +152,7 @@ export const ConfirmationStep: React.FC = () => {
             {/* Eco Features */}
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <p className="text-sm text-gray-500">{t('profileSetup.ecoFeatures')}</p>
+                <p className="text-sm text-muted-foreground">{t('profileSetup.ecoFeatures')}</p>
                 <Badge variant="success" className="flex items-center gap-1">
                   <Leaf size={12} />
                   {ecoScore}

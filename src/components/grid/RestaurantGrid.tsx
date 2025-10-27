@@ -13,8 +13,8 @@ export const RestaurantGrid: React.FC<RestaurantGridProps> = ({ restaurants }) =
   if (restaurants.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500 text-lg mb-2">{t('grid.noRestaurants')}</p>
-        <p className="text-gray-400">{t('grid.addFirst')}</p>
+        <p className="text-muted-foreground text-lg mb-2">{t('grid.noRestaurants')}</p>
+        <p className="text-muted-foreground/70">{t('grid.addFirst')}</p>
       </div>
     );
   }

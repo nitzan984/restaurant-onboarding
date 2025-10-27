@@ -1,4 +1,5 @@
 import type { Restaurant, EcoFeature, FilterOptions, SortOption, SortDirection } from '../types';
+import { MAX_ECO_SCORE } from '../types/constants';
 
 /**
  * Calculate eco score based on number of selected eco features
@@ -8,10 +9,8 @@ export function calculateEcoScore(ecoFeatures: EcoFeature[]): number {
   return ecoFeatures.length;
 }
 
-/**
- * Get maximum possible eco score
- */
-export const MAX_ECO_SCORE = 5;
+// Re-export MAX_ECO_SCORE for convenience
+export { MAX_ECO_SCORE };
 
 /**
  * Filter restaurants based on filter options

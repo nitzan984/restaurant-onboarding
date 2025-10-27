@@ -9,7 +9,7 @@ export const OnboardingPage: React.FC = () => {
   const currentStep = useAppSelector((state: RootState) => state.onboarding.currentStep);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-4xl mx-auto">
         {currentStep === 1 && <ContactInfoStep />}
         {currentStep === 2 && <ProfileSetupStep />}
